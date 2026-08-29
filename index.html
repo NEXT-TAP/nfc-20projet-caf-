@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Découvrez notre menu, nos boissons et nos spécialités."
+    >
+
+    <title>Café Maison | Digital Menu</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="container header-content">
+
+        <a href="#home" class="logo">
+            CAFÉ<span>.</span>
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="#home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+            <a href="#menu" data-fr="Menu" data-ar="القائمة">Menu</a>
+            <a href="#about" data-fr="Notre café" data-ar="مقهانا">Notre café</a>
+            <a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="lang-btn" id="languageBtn">
+                AR
+            </button>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="#home">Accueil</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">Notre café</a>
+        <a href="#contact">Contact</a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-logo">
+            CM
+        </div>
+
+        <span class="eyebrow">
+            BIENVENUE CHEZ NOUS
+        </span>
+
+        <h1>
+            Café<br>
+            <em>Maison</em>
+        </h1>
+
+        <p>
+            Une pause simple, un café parfait,
+            et des moments à partager.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#menu" class="btn btn-primary">
+                Découvrir le menu
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Nous trouver
+            </a>
+
+        </div>
+
+        <div class="hero-info">
+
+            <div>
+                <strong>08:00</strong>
+                <span>Ouverture</span>
+            </div>
+
+            <div class="info-line"></div>
+
+            <div>
+                <strong>23:00</strong>
+                <span>Fermeture</span>
+            </div>
+
+            <div class="info-line"></div>
+
+            <div>
+                <strong>7/7</strong>
+                <span>Ouvert</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="scroll-indicator">
+        <span></span>
+        Scroll
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section class="menu-section" id="menu">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="eyebrow">
+                NOTRE SÉLECTION
+            </span>
+
+            <h2>
+                Le <em>Menu</em>
+            </h2>
+
+            <p>
+                Préparé avec soin, servi avec passion.
+            </p>
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+
+        <div class="categories reveal" id="categories">
+
+            <button
+                class="category active"
+                data-category="coffee"
+            >
+                ☕ Café
+            </button>
+
+            <button
+                class="category"
+                data-category="cold"
+            >
+                🧊 Boissons
+            </button>
+
+            <button
+                class="category"
+                data-category="food"
+            >
+                🥐 Food
+            </button>
+
+            <button
+                class="category"
+                data-category="dessert"
+            >
+                🍰 Desserts
+            </button>
+
+        </div>
+
+
+        <!-- MENU PRODUCTS -->
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- JS -->
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SIGNATURE ================= -->
+
+<section class="signature-section">
+
+    <div class="container">
+
+        <div class="signature-card reveal">
+
+            <div class="signature-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1200&q=85"
+                    alt="Caramel Latte"
+                >
+
+                <span class="signature-badge">
+                    ★ SIGNATURE
+                </span>
+
+            </div>
+
+            <div class="signature-content">
+
+                <span class="eyebrow">
+                    LA MAISON VOUS RECOMMANDE
+                </span>
+
+                <h2>
+                    Caramel<br>
+                    <em>Latte</em>
+                </h2>
+
+                <p>
+                    Espresso intense, lait onctueux
+                    et une touche délicate de caramel.
+                </p>
+
+                <div class="signature-price">
+                    28 <small>DH</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about-section" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image reveal">
+
+            <img
+                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=85"
+                alt="Café intérieur"
+            >
+
+            <div class="image-caption">
+                <strong>Depuis 2020</strong>
+                <span>Casablanca</span>
+            </div>
+
+        </div>
+
+
+        <div class="about-content reveal">
+
+            <span class="eyebrow">
+                NOTRE HISTOIRE
+            </span>
+
+            <h2>
+                Plus qu'un café,<br>
+                <em>un moment.</em>
+            </h2>
+
+            <p>
+                Café Maison est né d'une idée simple :
+                créer un endroit où le bon café,
+                les bons produits et les bons moments
+                se rencontrent.
+            </p>
+
+            <p>
+                Que ce soit pour commencer votre journée,
+                travailler tranquillement ou retrouver
+                vos proches, notre porte est toujours ouverte.
+            </p>
+
+            <div class="about-signature">
+                <span>Avec passion,</span>
+                <strong>Café Maison</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="features-grid">
+
+            <div class="feature reveal">
+                <div class="feature-icon">☕</div>
+                <h3>Café de qualité</h3>
+                <p>
+                    Des grains sélectionnés
+                    avec attention.
+                </p>
+            </div>
+
+            <div class="feature reveal">
+                <div class="feature-icon">✦</div>
+                <h3>Fait avec soin</h3>
+                <p>
+                    Chaque boisson est préparée
+                    à la commande.
+                </p>
+            </div>
+
+            <div class="feature reveal">
+                <div class="feature-icon">♡</div>
+                <h3>Ambiance chaleureuse</h3>
+                <p>
+                    Un espace pensé pour
+                    vos meilleurs moments.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LOCATION ================= -->
+
+<section class="contact-section" id="contact">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="eyebrow">
+                VENEZ NOUS VOIR
+            </span>
+
+            <h2>
+                À <em>bientôt.</em>
+            </h2>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+            <div class="contact-card reveal">
+
+                <span class="contact-number">
+                    01
+                </span>
+
+                <div>
+                    <small>ADRESSE</small>
+
+                    <h3>
+                        Casablanca, Morocco
+                    </h3>
+
+                    <p>
+                        25 Rue Exemple,<br>
+                        Maarif, Casablanca
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="contact-card reveal">
+
+                <span class="contact-number">
+                    02
+                </span>
+
+                <div>
+                    <small>HORAIRES</small>
+
+                    <h3>
+                        Tous les jours
+                    </h3>
+
+                    <p>
+                        Lundi — Dimanche<br>
+                        08:00 — 23:00
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="contact-card reveal">
+
+                <span class="contact-number">
+                    03
+                </span>
+
+                <div>
+                    <small>CONTACT</small>
+
+                    <h3>
+                        +212 6 00 00 00 00
+                    </h3>
+
+                    <p>
+                        Disponible sur WhatsApp
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-buttons reveal">
+
+            <a
+                href="https://maps.google.com"
+                target="_blank"
+                class="btn btn-primary"
+            >
+                📍 Ouvrir Google Maps
+            </a>
+
+            <a
+                href="https://wa.me/212600000000"
+                target="_blank"
+                class="btn btn-whatsapp"
+            >
+                WhatsApp
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INSTAGRAM ================= -->
+
+<section class="instagram-section">
+
+    <div class="container">
+
+        <div class="instagram-content reveal">
+
+            <span class="eyebrow">
+                SUIVEZ-NOUS
+            </span>
+
+            <h2>
+                @cafemaison
+            </h2>
+
+            <p>
+                Retrouvez nos nouveautés,
+                nos boissons et notre quotidien.
+            </p>
+
+            <a
+                href="https://instagram.com"
+                target="_blank"
+                class="instagram-link"
+            >
+                Voir Instagram →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div class="footer-brand">
+
+            <a href="#home" class="logo">
+                CAFÉ<span>.</span>
+            </a>
+
+            <p>
+                Votre pause préférée.
+            </p>
+
+        </div>
+
+        <div class="footer-right">
+
+            <p>
+                © 2026 Café Maison
+            </p>
+
+            <span>
+                Digital Menu
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="next-tap">
+        Digital experience by <strong>Next Tap</strong>
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
