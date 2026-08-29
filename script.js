@@ -3,7 +3,9 @@
 ===================================================== */
 
 
-/* ================= MENU DATA ================= */
+/* =====================================================
+   MENU DATA
+===================================================== */
 
 const menuItems = {
 
@@ -60,6 +62,10 @@ const menuItems = {
     ],
 
 
+    /* =================================================
+       COLD DRINKS
+    ================================================= */
+
     cold: [
 
         {
@@ -97,6 +103,10 @@ const menuItems = {
     ],
 
 
+    /* =================================================
+       FOOD
+    ================================================= */
+
     food: [
 
         {
@@ -133,6 +143,10 @@ const menuItems = {
 
     ],
 
+
+    /* =================================================
+       DESSERTS
+    ================================================= */
 
     dessert: [
 
@@ -173,39 +187,42 @@ const menuItems = {
 };
 
 
-/* ================= SELECTORS ================= */
+/* =====================================================
+   SELECTORS
+===================================================== */
 
 const menuGrid = document.getElementById("menuGrid");
 
-const categories =
-    document.querySelectorAll(".category");
+const categories = document.querySelectorAll(".category");
 
-const header =
-    document.querySelector(".header");
+const header = document.querySelector(".header");
 
-const mobileMenuBtn =
-    document.getElementById("mobileMenuBtn");
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 
-const mobileMenu =
-    document.getElementById("mobileMenu");
-
-const languageBtn =
-    document.getElementById("languageBtn");
+const mobileMenu = document.getElementById("mobileMenu");
 
 
-/* ================= RENDER MENU ================= */
+/* =====================================================
+   RENDER MENU
+===================================================== */
 
 function renderMenu(category) {
 
+    if (!menuGrid) return;
+
     const items = menuItems[category];
 
+    if (!items) return;
+
     menuGrid.innerHTML = "";
+
 
     items.forEach((item, index) => {
 
         const card = document.createElement("article");
 
         card.className = "menu-card";
+
 
         card.innerHTML = `
 
@@ -218,6 +235,7 @@ function renderMenu(category) {
                 >
 
             </div>
+
 
             <div class="menu-info">
 
@@ -233,16 +251,20 @@ function renderMenu(category) {
 
                 </div>
 
+
                 <p class="menu-description">
                     ${item.description}
                 </p>
 
+
                 ${
                     item.tag
                     ?
-                    `<span class="menu-tag">
+                    `
+                    <span class="menu-tag">
                         ${item.tag}
-                    </span>`
+                    </span>
+                    `
                     :
                     ""
                 }
@@ -251,25 +273,26 @@ function renderMenu(category) {
 
         `;
 
+
         menuGrid.appendChild(card);
+
+
+        /* Animation */
+
+        card.style.opacity = "0";
+
+        card.style.transform = "translateY(15px)";
+
 
         setTimeout(() => {
 
-            card.style.opacity = "0";
+            card.style.transition =
+                "opacity .4s ease, transform .4s ease";
 
-            card.style.transform = "translateY(15px)";
+            card.style.opacity = "1";
 
-            requestAnimationFrame(() => {
-
-                card.style.transition =
-                    "opacity .4s ease, transform .4s ease";
-
-                card.style.opacity = "1";
-
-                card.style.transform =
-                    "translateY(0)";
-
-            });
+            card.style.transform =
+                "translateY(0)";
 
         }, index * 70);
 
@@ -278,7 +301,9 @@ function renderMenu(category) {
 }
 
 
-/* ================= CATEGORY SWITCH ================= */
+/* =====================================================
+   CATEGORY SWITCH
+===================================================== */
 
 categories.forEach(category => {
 
@@ -290,10 +315,13 @@ categories.forEach(category => {
 
         });
 
+
         category.classList.add("active");
+
 
         const selectedCategory =
             category.dataset.category;
+
 
         renderMenu(selectedCategory);
 
@@ -302,9 +330,14 @@ categories.forEach(category => {
 });
 
 
-/* ================= HEADER SCROLL ================= */
+/* =====================================================
+   HEADER SCROLL
+===================================================== */
 
-window.addEventListener("scroll", () => {
+function handleHeaderScroll() {
+
+    if (!header) return;
+
 
     if (window.scrollY > 50) {
 
@@ -316,21 +349,38 @@ window.addEventListener("scroll", () => {
 
     }
 
-});
+}
 
 
-/* ================= MOBILE MENU ================= */
-
-mobileMenuBtn.addEventListener("click", () => {
-
-    mobileMenu.classList.toggle("active");
-
-    document.body.classList.toggle("menu-open");
-
-});
+window.addEventListener(
+    "scroll",
+    handleHeaderScroll,
+    { passive: true }
+);
 
 
-/* ================= CLOSE MOBILE MENU ================= */
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+if (mobileMenuBtn && mobileMenu) {
+
+    mobileMenuBtn.addEventListener("click", () => {
+
+        mobileMenu.classList.toggle("active");
+
+        document.body.classList.toggle(
+            "menu-open"
+        );
+
+    });
+
+}
+
+
+/* =====================================================
+   CLOSE MOBILE MENU
+===================================================== */
 
 document
     .querySelectorAll(".mobile-menu a")
@@ -338,99 +388,95 @@ document
 
         link.addEventListener("click", () => {
 
-            mobileMenu.classList.remove("active");
+            if (mobileMenu) {
 
-            document.body.classList.remove("menu-open");
+                mobileMenu.classList.remove(
+                    "active"
+                );
+
+            }
+
+
+            document.body.classList.remove(
+                "menu-open"
+            );
 
         });
 
     });
 
 
-/* ================= LANGUAGE ================= */
-
-let currentLanguage = "fr";
-
-languageBtn.addEventListener("click", () => {
-
-    if (currentLanguage === "fr") {
-
-        currentLanguage = "ar";
-
-        document.documentElement.dir = "rtl";
-
-        document.documentElement.lang = "ar";
-
-        languageBtn.textContent = "FR";
-
-        translateToArabic();
-
-    } else {
-
-        currentLanguage = "fr";
-
-        document.documentElement.dir = "ltr";
-
-        document.documentElement.lang = "fr";
-
-        languageBtn.textContent = "AR";
-
-        translateToFrench();
-
-    }
-
-});
-function translateToFrench() {
-
-    document
-        .querySelectorAll("[data-fr]")
-        .forEach(element => {
-
-            element.textContent =
-                element.dataset.fr;
-
-        });
-
-}
-
-
-/* ================= SCROLL REVEAL ================= */
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
 
 const revealElements =
     document.querySelectorAll(".reveal");
 
-const revealObserver =
-    new IntersectionObserver(
-        entries => {
 
-            entries.forEach(entry => {
+if ("IntersectionObserver" in window) {
 
-                if (entry.isIntersecting) {
+    const revealObserver =
+        new IntersectionObserver(
 
-                    entry.target.classList.add("visible");
+            entries => {
 
-                    revealObserver.unobserve(
-                        entry.target
-                    );
+                entries.forEach(entry => {
 
-                }
+                    if (entry.isIntersecting) {
 
-            });
-
-        },
-        {
-            threshold: .12
-        }
-    );
+                        entry.target.classList.add(
+                            "visible"
+                        );
 
 
-revealElements.forEach(element => {
+                        revealObserver.unobserve(
+                            entry.target
+                        );
 
-    revealObserver.observe(element);
+                    }
 
-});
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
 
 
-/* ================= INITIAL MENU ================= */
+    revealElements.forEach(element => {
 
-renderMenu("coffee");
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    /* Fallback for older browsers */
+
+    revealElements.forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        renderMenu("coffee");
+
+        handleHeaderScroll();
+
+    }
+);
