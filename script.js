@@ -380,22 +380,6 @@ languageBtn.addEventListener("click", () => {
     }
 
 });
-
-
-function translateToArabic() {
-
-    document
-        .querySelectorAll("[data-ar]")
-        .forEach(element => {
-
-            element.textContent =
-                element.dataset.ar;
-
-        });
-
-}
-
-
 function translateToFrench() {
 
     document
